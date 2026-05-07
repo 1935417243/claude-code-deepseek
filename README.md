@@ -1,154 +1,422 @@
-# Claude Code 接入 DeepSeek：新手安装说明
+# Claude Code + DeepSeek
 
-这套脚本适合不想登录 Anthropic 账号、只想用自己的 DeepSeek API Key 跑 Claude Code 的朋友。
+使用 DeepSeek 官方 Anthropic 兼容接口运行 Claude Code。
 
-配置后，直接输入：
+无需登录 Anthropic 账号，仅需 DeepSeek API Key。
 
-```bash
-claude
-```
+---
 
-就会走 DeepSeek 官方 Anthropic 兼容接口：
+# 特性
+
+- 支持 Claude Code
+- 使用 DeepSeek 官方 Anthropic 兼容接口
+- 无需 Claude / Anthropic 账号
+- macOS Keychain 安全存储 API Key
+- Windows DPAPI 加密存储 API Key
+- 自动生成 Claude Code 配置
+- 开箱即用
+
+默认模型：
+
+| 类型 | 模型 |
+|---|---|
+| 主模型 | `deepseek-v4-pro[1m]` |
+| 快速模型 | `deepseek-v4-flash` |
+
+接口地址：
 
 ```text
 https://api.deepseek.com/anthropic
 ```
 
-默认模型：
+---
 
-- 主模型：`deepseek-v4-pro[1m]`
-- 快速/子任务模型：`deepseek-v4-flash`
+# 前置要求
 
-## 安装前准备
+安装 Node.js（LTS 版本）：
 
-先安装 Node.js LTS：
-
-```text
 https://nodejs.org/
-```
 
-安装后重新打开终端，确认能运行：
+安装完成后重新打开终端，确认：
 
 ```bash
 npm --version
 ```
 
-## macOS 安装
+---
 
-把 `install-mac.sh` 发给朋友。
+# 安装 Claude Code
 
-朋友在脚本所在目录运行：
+如果尚未安装 Claude Code：
+
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+安装完成后确认：
+
+```bash
+claude --version
+```
+
+---
+
+# macOS 安装
+
+## 1. 下载脚本
+
+下载：
+
+```text
+install-mac.sh
+```
+
+---
+
+## 2. 运行脚本
+
+### 方法一：双击运行（推荐）
+
+macOS 可直接双击：
+
+```text
+install-mac.sh
+```
+
+首次运行如果被系统拦截：
+
+- 系统设置
+- 隐私与安全性
+- 允许脚本运行
+
+---
+
+### 方法二：终端运行
+
+进入脚本目录：
+
+```bash
+cd 脚本所在目录
+```
+
+执行：
 
 ```bash
 chmod +x install-mac.sh
 ./install-mac.sh
 ```
 
-脚本会让他输入一次 DeepSeek API Key。输入时屏幕不会显示，这是正常的。
+---
 
-配置完成后，重新打开终端，运行：
+## 3. 输入 DeepSeek API Key
+
+脚本会要求输入一次 API Key。
+
+输入时终端不会显示内容，这是正常现象。
+
+---
+
+## 4. 启动 Claude Code
+
+重新打开终端：
 
 ```bash
 claude
 ```
 
-测试命令：
+测试：
 
 ```bash
 claude -p "你好，只回答 OK"
 ```
 
-macOS 会把 API Key 保存到 Keychain，不会明文写进 shell 配置。
+---
 
-## Windows 安装
+## macOS 安全说明
 
-把 `install-windows.ps1` 发给朋友。
+API Key 会保存到 macOS Keychain：
 
-朋友在脚本所在目录打开 PowerShell，运行：
+- 不会明文写入 shell 配置
+- 不会暴露到环境变量
+
+---
+
+# Windows 安装
+
+## 1. 下载脚本
+
+下载：
+
+```text
+install-windows.ps1
+```
+
+---
+
+## 2. 打开 PowerShell
+
+不要直接双击 `.ps1` 文件。
+
+推荐方式：
+
+在脚本所在目录：
+
+- 按住 `Shift`
+- 鼠标右键
+- 点击：
+
+```text
+在此处打开 PowerShell
+```
+
+或者：
+
+```text
+在终端中打开
+```
+
+---
+
+## 3. 运行安装脚本
+
+执行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-脚本会让他输入一次 DeepSeek API Key。输入时屏幕不会显示，这是正常的。
+如果当前 PowerShell 不在脚本目录：
 
-配置完成后，重新打开 PowerShell 或 Windows Terminal，运行：
+先切换目录：
+
+```powershell
+cd D:\your-folder
+```
+
+再执行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+---
+
+## 4. 输入 DeepSeek API Key
+
+脚本会要求输入一次 API Key。
+
+输入时终端不会显示内容，这是正常现象。
+
+---
+
+## 5. 启动 Claude Code
+
+重新打开：
+
+- PowerShell
+- Windows Terminal
+
+运行：
 
 ```powershell
 claude
 ```
 
-测试命令：
+测试：
 
 ```powershell
 claude -p "你好，只回答 OK"
 ```
 
-Windows 会把 API Key 用当前用户的 DPAPI 加密后保存到：
+---
+
+## Windows 安全说明
+
+API Key 会通过 Windows DPAPI 加密后保存：
 
 ```text
 %USERPROFILE%\.claude\deepseek-api-key.secret
 ```
 
-这个文件只能由当前 Windows 用户解密。
+该文件只能由当前 Windows 用户解密。
 
-如果 Windows 报 `ParserError`、`UnexpectedToken`，或者脚本里的中文显示成乱码，说明拿到的是旧版脚本。请重新使用新版 `install-windows.ps1`。新版脚本本体是纯英文/ASCII，专门避开 Windows PowerShell 5.1 的中文编码解析问题。
+---
 
-如果运行 `claude` 时看到：
+# 常见问题
+
+---
+
+## npm: command not found
+
+说明未安装 Node.js，或安装后未重新打开终端。
+
+下载：
+
+https://nodejs.org/
+
+---
+
+## 模型不存在 / model not found
+
+通常是旧配置残留。
+
+重新运行安装脚本即可自动覆盖：
+
+macOS：
+
+```text
+~/.claude/settings.json
+```
+
+Windows：
+
+```text
+%USERPROFILE%\.claude\settings.json
+```
+
+---
+
+## Auth conflict
+
+如果看到黄色提示：
+
+```text
+Auth conflict
+```
+
+说明同时存在：
+
+- `ANTHROPIC_AUTH_TOKEN`
+- `apiKeyHelper`
+
+删除环境变量即可。
+
+macOS / Linux：
+
+```bash
+unset ANTHROPIC_AUTH_TOKEN
+```
+
+Windows：
+
+```powershell
+Remove-Item Env:ANTHROPIC_AUTH_TOKEN
+```
+
+---
+
+## ParserError / UnexpectedToken
+
+如果 Windows 报：
+
+```text
+ParserError
+UnexpectedToken
+```
+
+或者脚本中文乱码：
+
+说明使用了旧版脚本。
+
+新版脚本已经：
+
+- 使用纯 ASCII
+- 兼容 Windows PowerShell 5.1
+
+请重新下载最新版脚本。
+
+---
+
+## ConvertTo-SecureString 报错
+
+如果运行：
+
+```powershell
+claude
+```
+
+时出现：
 
 ```text
 apiKeyHelper failed
 ConvertTo-SecureString
 ```
 
-也说明拿到的是旧版脚本生成的 key 文件。请重新使用新版 `install-windows.ps1` 跑一遍，它会覆盖坏掉的 `%USERPROFILE%\.claude\deepseek-api-key.secret`。
+说明旧版脚本生成了错误的密钥文件。
 
-## 常见问题
-
-### 1. 提示找不到 npm
-
-说明还没安装 Node.js LTS，或者安装后没有重新打开终端。
-
-下载地址：
-
-```text
-https://nodejs.org/
-```
-
-### 2. 提示模型不存在
-
-通常是 `~/.claude/settings.json` 或 `%USERPROFILE%\.claude\settings.json` 里残留了别的平台配置。
-
-重新运行本脚本会自动备份旧配置并写入 DeepSeek 配置。
-
-### 3. 出现 Auth conflict 黄色提示
-
-说明同时设置了 `ANTHROPIC_AUTH_TOKEN` 和 `apiKeyHelper`。
-
-删除终端环境变量里的 `ANTHROPIC_AUTH_TOKEN`，或者重新打开终端后再试：
-
-```bash
-unset ANTHROPIC_AUTH_TOKEN
-```
-
-Windows PowerShell：
-
-```powershell
-Remove-Item Env:ANTHROPIC_AUTH_TOKEN
-```
-
-### 4. 想换 API Key
-
-macOS 重新运行：
-
-```bash
-./install-mac.sh
-```
-
-Windows 重新运行：
+重新运行新版：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-脚本会覆盖保存的新 key。
+即可自动修复。
+
+---
+
+## 更换 API Key
+
+重新运行安装脚本即可覆盖旧 Key。
+
+macOS：
+
+```bash
+./install-mac.sh
+```
+
+Windows：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+---
+
+# 卸载
+
+## macOS
+
+删除 Claude 配置：
+
+```bash
+rm -rf ~/.claude
+```
+
+如需删除 Keychain 中保存的 API Key：
+
+打开：
+
+```text
+钥匙串访问
+```
+
+搜索：
+
+```text
+deepseek
+```
+
+手动删除对应记录。
+
+---
+
+## Windows
+
+删除配置目录：
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\.claude"
+```
+
+---
+
+# 免责声明
+
+本项目仅用于：
+
+- 配置 Claude Code
+- 转发请求到 DeepSeek 官方 Anthropic 兼容接口
+
+用户需自行承担 API 使用费用。
+
+本项目与 Anthropic、DeepSeek 官方无关联。
