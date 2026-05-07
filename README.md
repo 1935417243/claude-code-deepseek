@@ -23,10 +23,10 @@
 | 主模型 | `deepseek-v4-pro[1m]` |
 | 快速模型 | `deepseek-v4-flash` |
 
-接口地址：
+DeepSeek开放平台：
 
 ```text
-https://api.deepseek.com/anthropic
+https://platform.deepseek.com/api_keys
 ```
 
 ---
@@ -253,6 +253,40 @@ API Key 会通过 Windows DPAPI 加密后保存：
 下载：
 
 https://nodejs.org/
+
+---
+
+## Windows PowerShell 执行策略问题
+
+如果 Windows PowerShell 报：
+
+```text
+无法加载文件 xxx.ps1，因为在此系统上禁止运行脚本
+```
+
+或者：
+
+```text
+npm.ps1 无法运行
+```
+
+这是 Windows PowerShell 的执行策略（Execution Policy）限制，不是脚本本身损坏。
+
+运行本项目安装脚本时，推荐使用临时绕过方式：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+该方式只对本次命令生效，不会永久修改系统策略。
+
+如果是执行 `npm` 时遇到 `npm.ps1` 无法运行，可以改用：
+
+```powershell
+npm.cmd --version
+```
+
+或重新打开 `cmd` / Windows Terminal 后再试。
 
 ---
 
