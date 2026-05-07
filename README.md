@@ -1,31 +1,31 @@
 # Claude Code + DeepSeek
 
-English | [简体中文](README.zh-CN.md)
+简体中文| [English](README.en_US.md) 
 
-Run Claude Code with DeepSeek's official Anthropic-compatible API.
+使用 DeepSeek 官方 Anthropic 兼容接口运行 Claude Code。
 
-No Anthropic account login is required. You only need a DeepSeek API Key.
+无需登录 Anthropic 账号，仅需 DeepSeek API Key。
 
 ---
 
-# Features
+# 特性
 
-- Supports Claude Code
-- Uses DeepSeek's official Anthropic-compatible API
-- No Claude / Anthropic account required
-- Securely stores the API Key in macOS Keychain
-- Securely stores the API Key with Windows DPAPI
-- Automatically generates Claude Code configuration
-- Ready to use after setup
+- 支持 Claude Code
+- 使用 DeepSeek 官方 Anthropic 兼容接口
+- 无需 Claude / Anthropic 账号
+- macOS Keychain 安全存储 API Key
+- Windows DPAPI 加密存储 API Key
+- 自动生成 Claude Code 配置
+- 开箱即用
 
-Default models:
+默认模型：
 
-| Type | Model |
+| 类型 | 模型 |
 |---|---|
-| Main model | `deepseek-v4-pro[1m]` |
-| Fast model | `deepseek-v4-flash` |
+| 主模型 | `deepseek-v4-pro[1m]` |
+| 快速模型 | `deepseek-v4-flash` |
 
-DeepSeek Platform:
+DeepSeek开放平台：
 
 ```text
 https://platform.deepseek.com/api_keys
@@ -33,13 +33,13 @@ https://platform.deepseek.com/api_keys
 
 ---
 
-# Requirements
+# 前置要求
 
-Install Node.js LTS:
+安装 Node.js（LTS 版本）：
 
 https://nodejs.org/
 
-After installation, reopen your terminal and verify:
+安装完成后重新打开终端，确认：
 
 ```bash
 npm --version
@@ -47,15 +47,15 @@ npm --version
 
 ---
 
-# Install Claude Code
+# 安装 Claude Code
 
-If Claude Code is not installed yet:
+如果尚未安装 Claude Code：
 
 ```bash
 npm install -g @anthropic-ai/claude-code
 ```
 
-Verify the installation:
+安装完成后确认：
 
 ```bash
 claude --version
@@ -63,11 +63,11 @@ claude --version
 
 ---
 
-# macOS Installation
+# macOS 安装
 
-## 1. Download the Script
+## 1. 下载脚本
 
-Download:
+下载：
 
 ```text
 install-mac.sh
@@ -75,33 +75,33 @@ install-mac.sh
 
 ---
 
-## 2. Run the Script
+## 2. 运行脚本
 
-### Option 1: Double-click to Run (Recommended)
+### 方法一：双击运行（推荐）
 
-On macOS, you can double-click:
+macOS 可直接双击：
 
 ```text
 install-mac.sh
 ```
 
-If macOS blocks the script the first time:
+首次运行如果被系统拦截：
 
-- Open System Settings
-- Go to Privacy & Security
-- Allow the script to run
+- 系统设置
+- 隐私与安全性
+- 允许脚本运行
 
 ---
 
-### Option 2: Run from Terminal
+### 方法二：终端运行
 
-Go to the script directory:
+进入脚本目录：
 
 ```bash
-cd path/to/script-folder
+cd 脚本所在目录
 ```
 
-Run:
+执行：
 
 ```bash
 chmod +x install-mac.sh
@@ -110,44 +110,44 @@ chmod +x install-mac.sh
 
 ---
 
-## 3. Enter Your DeepSeek API Key
+## 3. 输入 DeepSeek API Key
 
-The script will ask for your API Key once.
+脚本会要求输入一次 API Key。
 
-Your input will not be displayed in the terminal. This is normal.
+输入时终端不会显示内容，这是正常现象。
 
 ---
 
-## 4. Start Claude Code
+## 4. 启动 Claude Code
 
-Reopen your terminal:
+重新打开终端：
 
 ```bash
 claude
 ```
 
-Test:
+测试：
 
 ```bash
-claude -p "Hello, reply with OK only"
+claude -p "你好，只回答 OK"
 ```
 
 ---
 
-## macOS Security Notes
+## macOS 安全说明
 
-The API Key is stored in macOS Keychain:
+API Key 会保存到 macOS Keychain：
 
-- It is not written in plain text to your shell configuration
-- It is not exposed as an environment variable
+- 不会明文写入 shell 配置
+- 不会暴露到环境变量
 
 ---
 
-# Windows Installation
+# Windows 安装
 
-## 1. Download the Script
+## 1. 下载脚本
 
-Download:
+下载：
 
 ```text
 install-windows.ps1
@@ -155,47 +155,47 @@ install-windows.ps1
 
 ---
 
-## 2. Open PowerShell
+## 2. 打开 PowerShell
 
-Do not double-click the `.ps1` file directly.
+不要直接双击 `.ps1` 文件。
 
-Recommended method:
+推荐方式：
 
-In the script directory:
+在脚本所在目录：
 
-- Hold `Shift`
-- Right-click
-- Click:
+- 按住 `Shift`
+- 鼠标右键
+- 点击：
 
 ```text
-Open PowerShell window here
+在此处打开 PowerShell
 ```
 
-Or:
+或者：
 
 ```text
-Open in Terminal
+在终端中打开
 ```
 
 ---
 
-## 3. Run the Installation Script
+## 3. 运行安装脚本
 
-Run:
+执行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-If your current PowerShell is not in the script directory:
+如果当前 PowerShell 不在脚本目录：
 
-Change directory first:
+先切换目录：
 
 ```powershell
 cd D:\your-folder
 ```
 
-Then run:
+再执行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
@@ -203,108 +203,108 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 
 ---
 
-## 4. Enter Your DeepSeek API Key
+## 4. 输入 DeepSeek API Key
 
-The script will ask for your API Key once.
+脚本会要求输入一次 API Key。
 
-Your input will not be displayed in the terminal. This is normal.
+输入时终端不会显示内容，这是正常现象。
 
 ---
 
-## 5. Start Claude Code
+## 5. 启动 Claude Code
 
-Reopen:
+重新打开：
 
 - PowerShell
 - Windows Terminal
 
-Run:
+运行：
 
 ```powershell
 claude
 ```
 
-Test:
+测试：
 
 ```powershell
-claude -p "Hello, reply with OK only"
+claude -p "你好，只回答 OK"
 ```
 
 ---
 
-## Windows Security Notes
+## Windows 安全说明
 
-The API Key is encrypted and stored with Windows DPAPI:
+API Key 会通过 Windows DPAPI 加密后保存：
 
 ```text
 %USERPROFILE%\.claude\deepseek-api-key.secret
 ```
 
-Only the current Windows user can decrypt this file.
+该文件只能由当前 Windows 用户解密。
 
 ---
 
-# FAQ
+# 常见问题
 
 ---
 
 ## npm: command not found
 
-This means Node.js is not installed, or the terminal was not reopened after installation.
+说明未安装 Node.js，或安装后未重新打开终端。
 
-Download:
+下载：
 
 https://nodejs.org/
 
 ---
 
-## Windows PowerShell Execution Policy Issue
+## Windows PowerShell 执行策略问题
 
-If Windows PowerShell shows:
-
-```text
-Cannot load file xxx.ps1 because running scripts is disabled on this system
-```
-
-Or:
+如果 Windows PowerShell 报：
 
 ```text
-npm.ps1 cannot be loaded
+无法加载文件 xxx.ps1，因为在此系统上禁止运行脚本
 ```
 
-This is caused by Windows PowerShell's Execution Policy. It does not mean the script is broken.
+或者：
 
-When running this project's installation script, use the temporary bypass command:
+```text
+npm.ps1 无法运行
+```
+
+这是 Windows PowerShell 的执行策略（Execution Policy）限制，不是脚本本身损坏。
+
+运行本项目安装脚本时，推荐使用临时绕过方式：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-This only applies to the current command and does not permanently change your system policy.
+该方式只对本次命令生效，不会永久修改系统策略。
 
-If you see the `npm.ps1` issue when running `npm`, you can use:
+如果是执行 `npm` 时遇到 `npm.ps1` 无法运行，可以改用：
 
 ```powershell
 npm.cmd --version
 ```
 
-Or reopen `cmd` / Windows Terminal and try again.
+或重新打开 `cmd` / Windows Terminal 后再试。
 
 ---
 
-## Model does not exist / model not found
+## 模型不存在 / model not found
 
-This is usually caused by old configuration left on your machine.
+通常是旧配置残留。
 
-Run the installer again to overwrite the configuration automatically:
+重新运行安装脚本即可自动覆盖：
 
-macOS:
+macOS：
 
 ```text
 ~/.claude/settings.json
 ```
 
-Windows:
+Windows：
 
 ```text
 %USERPROFILE%\.claude\settings.json
@@ -314,26 +314,26 @@ Windows:
 
 ## Auth conflict
 
-If you see a yellow warning:
+如果看到黄色提示：
 
 ```text
 Auth conflict
 ```
 
-It means both of the following are configured:
+说明同时存在：
 
 - `ANTHROPIC_AUTH_TOKEN`
 - `apiKeyHelper`
 
-Remove the environment variable.
+删除环境变量即可。
 
-macOS / Linux:
+macOS / Linux：
 
 ```bash
 unset ANTHROPIC_AUTH_TOKEN
 ```
 
-Windows:
+Windows：
 
 ```powershell
 Remove-Item Env:ANTHROPIC_AUTH_TOKEN
@@ -343,64 +343,64 @@ Remove-Item Env:ANTHROPIC_AUTH_TOKEN
 
 ## ParserError / UnexpectedToken
 
-If Windows shows:
+如果 Windows 报：
 
 ```text
 ParserError
 UnexpectedToken
 ```
 
-Or the script displays garbled Chinese characters:
+或者脚本中文乱码：
 
-You are using an old version of the script.
+说明使用了旧版脚本。
 
-The latest script:
+新版脚本已经：
 
-- Uses ASCII-only content
-- Is compatible with Windows PowerShell 5.1
+- 使用纯 ASCII
+- 兼容 Windows PowerShell 5.1
 
-Please download the latest script again.
+请重新下载最新版脚本。
 
 ---
 
-## ConvertTo-SecureString Error
+## ConvertTo-SecureString 报错
 
-If running:
+如果运行：
 
 ```powershell
 claude
 ```
 
-shows:
+时出现：
 
 ```text
 apiKeyHelper failed
 ConvertTo-SecureString
 ```
 
-An old script generated an invalid secret file.
+说明旧版脚本生成了错误的密钥文件。
 
-Run the latest installer again:
+重新运行新版：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 ```
 
-It will fix the issue automatically.
+即可自动修复。
 
 ---
 
-## Change API Key
+## 更换 API Key
 
-Run the installer again to overwrite the old API Key.
+重新运行安装脚本即可覆盖旧 Key。
 
-macOS:
+macOS：
 
 ```bash
 ./install-mac.sh
 ```
 
-Windows:
+Windows：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
@@ -408,37 +408,37 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 
 ---
 
-# Uninstall
+# 卸载
 
 ## macOS
 
-Delete the Claude configuration:
+删除 Claude 配置：
 
 ```bash
 rm -rf ~/.claude
 ```
 
-To delete the API Key stored in Keychain:
+如需删除 Keychain 中保存的 API Key：
 
-Open:
+打开：
 
 ```text
-Keychain Access
+钥匙串访问
 ```
 
-Search for:
+搜索：
 
 ```text
 deepseek
 ```
 
-Manually delete the matching item.
+手动删除对应记录。
 
 ---
 
 ## Windows
 
-Delete the configuration directory:
+删除配置目录：
 
 ```powershell
 Remove-Item -Recurse -Force "$env:USERPROFILE\.claude"
@@ -446,13 +446,13 @@ Remove-Item -Recurse -Force "$env:USERPROFILE\.claude"
 
 ---
 
-# Disclaimer
+# 免责声明
 
-This project is only used to:
+本项目仅用于：
 
-- Configure Claude Code
-- Route requests to DeepSeek's official Anthropic-compatible API
+- 配置 Claude Code
+- 转发请求到 DeepSeek 官方 Anthropic 兼容接口
 
-Users are responsible for their own API usage costs.
+用户需自行承担 API 使用费用。
 
-This project is not affiliated with Anthropic or DeepSeek.
+本项目与 Anthropic、DeepSeek 官方无关联。
