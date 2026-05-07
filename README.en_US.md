@@ -408,6 +408,57 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 
 ---
 
+## Change Reasoning Effort
+
+The installer currently writes this default value:
+
+```json
+"CLAUDE_CODE_EFFORT_LEVEL": "xhigh"
+```
+
+You can later change it to any supported level:
+
+```text
+low
+medium
+high
+xhigh
+max
+```
+
+macOS:
+
+```bash
+nano ~/.claude/settings.json
+```
+
+Find `CLAUDE_CODE_EFFORT_LEVEL` and change it to the level you want, for example:
+
+```json
+"CLAUDE_CODE_EFFORT_LEVEL": "max"
+```
+
+Windows:
+
+Open PowerShell , then run:
+
+```powershell
+$settings = Join-Path $env:USERPROFILE ".claude\settings.json"
+$json = Get-Content $settings -Raw | ConvertFrom-Json
+$json.env.CLAUDE_CODE_EFFORT_LEVEL = "max"
+$json | ConvertTo-Json -Depth 10 | Set-Content $settings -Encoding UTF8
+```
+
+You do not need to run this from the installer script directory, because it directly updates the current Windows user's:
+
+```text
+%USERPROFILE%\.claude\settings.json
+```
+
+Replace `"max"` in the examples with the level you want to use. After changing it, reopen your terminal or run `claude` again.
+
+---
+
 # Uninstall
 
 ## macOS

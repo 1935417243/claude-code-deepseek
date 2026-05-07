@@ -408,6 +408,57 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 
 ---
 
+## 更改思考档位
+
+当前安装脚本默认写入：
+
+```json
+"CLAUDE_CODE_EFFORT_LEVEL": "xhigh"
+```
+
+后续如果想调整，可以改成以下任意一档：
+
+```text
+low
+medium
+high
+xhigh
+max
+```
+
+macOS：
+
+```bash
+nano ~/.claude/settings.json
+```
+
+找到 `CLAUDE_CODE_EFFORT_LEVEL`，把它改成想使用的档位，例如：
+
+```json
+"CLAUDE_CODE_EFFORT_LEVEL": "max"
+```
+
+Windows：
+
+打开 PowerShell，直接执行：
+
+```powershell
+$settings = Join-Path $env:USERPROFILE ".claude\settings.json"
+$json = Get-Content $settings -Raw | ConvertFrom-Json
+$json.env.CLAUDE_CODE_EFFORT_LEVEL = "max"
+$json | ConvertTo-Json -Depth 10 | Set-Content $settings -Encoding UTF8
+```
+
+这段命令不需要在安装脚本目录执行，因为它会直接修改当前 Windows 用户的：
+
+```text
+%USERPROFILE%\.claude\settings.json
+```
+
+把示例里的 `"max"` 换成你想使用的档位即可。修改后重新打开终端，或重新运行 `claude`。
+
+---
+
 # 卸载
 
 ## macOS
